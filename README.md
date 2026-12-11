@@ -198,6 +198,7 @@ What stays on the computer, in `%LOCALAPPDATA%\JouleDesk`:
 | `settings.json` | Your plan, estimation assumptions and the optional catalog address |
 | `prices.json` | The spot prices fetched most recently |
 | `components.json` | The drive profile catalog downloaded from your address, if you set one |
+| `usage-skipped.txt` | Damaged history rows, such as filler left by an interrupted write, moved aside when the history is loaded |
 | `component-sources.txt`, `usage-*.csv` | Written only when you ask for the data sources or an export |
 
 The language chosen in the installer and the sign-in entry are stored in your user registry hive. To remove your

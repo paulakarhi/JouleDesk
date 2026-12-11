@@ -13,6 +13,7 @@ internal sealed class UsageStore
     public static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
 
     private const int TailBytes = 1024;
+    private const int MaxSkippedLineLength = 2000;
     private const long MaxSettingsBytes = 64 * 1024;
     private const long MaxPriceFileBytes = 64 * 1024 * 1024;
 
@@ -219,6 +220,7 @@ internal sealed class UsageStore
         if (!File.Exists(path))
             return;
 
+        var skipped = new List<string>();
         try
         {
             foreach (var line in File.ReadLines(path).Where(line => !string.IsNullOrWhiteSpace(line)))
@@ -233,12 +235,30 @@ internal sealed class UsageStore
                 catch (Exception exception) when (exception is JsonException or InvalidDataException)
                 {
                     Warning ??= Localization.Translate("An invalid history row was skipped.");
+                    skipped.Add(line);
                 }
             }
+            if (skipped.Count > 0)
+                RepairHistory(skipped);
         }
         catch (Exception exception) when (IsReadError(exception))
         {
             Warn(exception);
+        }
+    }
+
+    // A row that cannot be used, such as the filler an interrupted write leaves behind, is moved to a side file and the
+    // history is written without it, so the warning appears once. A failure leaves the file as it was.
+    private void RepairHistory(List<string> skipped)
+    {
+        try
+        {
+            File.AppendAllLines(PathOf(DataFiles.SkippedHistory),
+                skipped.Select(line => line.Length > MaxSkippedLineLength ? line[..MaxSkippedLineLength] : line));
+            DataFile.Write(PathOf(DataFiles.Usage), string.Concat(history.Select(row => JsonSerializer.Serialize(row) + Environment.NewLine)));
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
         }
     }
 
