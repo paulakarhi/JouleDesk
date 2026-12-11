@@ -170,7 +170,7 @@ internal sealed class PriceChart : ChartControl<PriceBar>
 
     private static (string Text, TextStyle Style)[] TooltipLines(PriceBar bar) => new[]
     {
-        ($"{FinnishTime.ToLocal(bar.Start).ToString(DisplayFormat.Time)}–{FinnishTime.ToLocal(bar.End).ToString(DisplayFormat.Time)}", new TextStyle(9, SecondaryText)),
+        (DisplayFormat.TimeRange(bar.Start, bar.End), new TextStyle(9, SecondaryText)),
         ($"{bar.Cents:F2} {Localization.Translate("ct/kWh")}", new TextStyle(12, Foreground, Bold: true))
     };
 
@@ -215,7 +215,7 @@ internal sealed class PriceChart : ChartControl<PriceBar>
         if (day is not { Average: { } average, Lowest: { } lowest, Highest: { } highest })
             return "";
 
-        string TimeOf(PriceBar bar) => FinnishTime.ToLocal(bar.Start).ToString(DisplayFormat.Time);
+        string TimeOf(PriceBar bar) => DisplayFormat.LocalTime(bar.Start);
         return Localization.Format("Average {0} · lowest {1} at {2} · highest {3} at {4}",
             $"{average:F2}", $"{lowest.Cents:F2}", TimeOf(lowest), $"{highest.Cents:F2}", TimeOf(highest));
     }

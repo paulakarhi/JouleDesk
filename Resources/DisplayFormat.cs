@@ -11,6 +11,12 @@ internal static class DisplayFormat
     public static string Euros(double amount, bool partial, int decimals) =>
         amount.ToString("F" + decimals) + " €" + (partial ? " *" : "");
 
+    /// <summary>The Finnish clock time of an instant.</summary>
+    public static string LocalTime(DateTimeOffset instant) => FinnishTime.ToLocal(instant).ToString(Time);
+
+    /// <summary>The Finnish clock times of the start and end of a stretch, such as "13:00–13:15".</summary>
+    public static string TimeRange(DateTimeOffset start, DateTimeOffset end) => $"{LocalTime(start)}–{LocalTime(end)}";
+
     /// <summary>A day for a chart heading: "Today · 12.11." near the present, the weekday and date otherwise.</summary>
     public static string DayLabel(DateTime date)
     {

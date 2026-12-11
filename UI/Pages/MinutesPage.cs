@@ -53,7 +53,7 @@ internal sealed class MinutesPage : PageView
         var hourStart = consumption.HourStart(hour);
         dayChart.Show(consumption, consumption.Start, consumption.End - consumption.Start, DisplayFormat.DayLabel(Day));
         dayChart.Highlight(hourStart, Hour);
-        hourChart.Show(consumption, hourStart, Hour, $"{LocalTime(hourStart)}–{LocalTime(hourStart + Hour)}");
+        hourChart.Show(consumption, hourStart, Hour, DisplayFormat.TimeRange(hourStart, hourStart + Hour));
 
         var span = RecordedDays();
         previousDay.Enabled = span is { } available && Day > available.First;
@@ -104,8 +104,6 @@ internal sealed class MinutesPage : PageView
 
     // The hour of the newest minute with recorded usage, or the first hour of a day without any.
     private static int LatestHour(DayConsumption day) => day.Minutes.Count == 0 ? 0 : day.HourOf(day.Minutes[^1].Start);
-
-    private static string LocalTime(DateTimeOffset instant) => FinnishTime.ToLocal(instant).ToString(DisplayFormat.Time);
 
     // The first and last day with recorded usage, or null when nothing has been recorded.
     private (DateTime First, DateTime Last)? RecordedDays()

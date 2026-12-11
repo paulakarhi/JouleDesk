@@ -247,8 +247,7 @@ internal sealed class ConsumptionChart : ChartControl<MinuteUsage>
         var cost = $"{minute.Euros * 100:F4}{(partial ? " *" : "")}";
         var lines = new List<(string, TextStyle)>
         {
-            ($"{FinnishTime.ToLocal(minute.Start).ToString(DisplayFormat.Time)}–{FinnishTime.ToLocal(minute.End).ToString(DisplayFormat.Time)}",
-                new TextStyle(9, SecondaryText)),
+            (DisplayFormat.TimeRange(minute.Start, minute.End), new TextStyle(9, SecondaryText)),
             ($"{minute.Watts:F1} W", new TextStyle(12, Foreground, Bold: true)),
             (Localization.Format("{0} Wh · {1} ct", $"{minute.WattHours:F3}", cost), new TextStyle(9, SecondaryText))
         };
@@ -266,6 +265,6 @@ internal sealed class ConsumptionChart : ChartControl<MinuteUsage>
 
         return Localization.Format("Total {0} kWh · cost {1} · average {2} W · peak {3} W at {4}",
             $"{known.Kwh:F3}", DisplayFormat.Euros(known.Euros, known.MissingKwh > 0, 3), $"{average:F1}", $"{peak.Watts:F1}",
-            FinnishTime.ToLocal(peak.Start).ToString(DisplayFormat.Time));
+            DisplayFormat.LocalTime(peak.Start));
     }
 }

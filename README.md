@@ -17,7 +17,7 @@ that you can adjust. The result is an estimate of the PC's draw at the wall, not
 
 Everything runs on your PC. There is no account, no cloud service and no telemetry.
 
-<img src="docs/images/demo.gif" alt="A walk through JouleDesk: the overview, the history curve and the day's spot prices with the pointer resting on the charts, and the components page" width="820">
+<img src="docs/images/demo.gif" alt="A walk through JouleDesk: the overview, the history of a month, the minute-by-minute page, the day's spot prices and the components page" width="820">
 
 ## Screenshots
 
@@ -26,12 +26,16 @@ this month have cost so far, and a curve of the last ten minutes.
 
 <img src="docs/images/overview.png" alt="The overview page: live power of the CPU, the GPU and the whole PC, today's and this month's cost, and the last ten minutes of power draw" width="820">
 
-The history page opens with a curve of the energy used on each day of a month, with the month's total, its cost and
-its busiest day. Point at the curve to see a day's energy and cost; the arrows move between months. The days are
-listed below the curve, priced with the plan you have chosen. A line that ends today is dashed, because the day is not
-over.
+The history page opens with a curve of the energy used on each day of a month. The month, the energy it has used, what
+it has cost and its busiest day are at the top of the card in large type. Point at the curve to see a day's energy and
+cost; the arrows move between months, and a click on a day opens it minute by minute. The days are listed below the
+curve, priced with the plan you have chosen. A line that ends today is dashed, because the day is not over.
 
-<img src="docs/images/history.png" alt="The history page: a curve of the energy used on each day of October, and the days listed below it" width="820">
+<img src="docs/images/history.png" alt="The history page: the energy and cost of the month, a curve of the energy used on each day, and the days listed below it" width="820">
+
+The minute-by-minute page shows one day with a bar for every minute, coloured from the day's lowest to its highest power. Point at a bar to see the power, energy and cost of that minute. The chart below magnifies one hour; click the day chart or use the « and » buttons to choose it.
+
+<img src="docs/images/minutes.png" alt="The minute-by-minute page: a day as a bar chart with a bar for every minute, and one magnified hour below it" width="820">
 
 The prices page shows one day of spot prices as bars, coloured from the cheapest periods of the day to the dearest,
 with the average and the current moment marked. Point at a bar to see its time and price.
