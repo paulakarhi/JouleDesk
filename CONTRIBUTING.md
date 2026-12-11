@@ -12,7 +12,7 @@ It lists the components found and where each figure comes from, and nothing pers
 
 ## Building
 
-See [Building](README.md#building) in the README. The .NET 9 SDK is all that is needed.
+See [Building](README.md#building) in the README. The .NET 10 SDK is all that is needed.
 
 ## Pull requests
 

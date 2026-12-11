@@ -112,7 +112,7 @@ See the [user guide](docs/UserGuide.md) for the details of pricing, storage and 
 
 ## Building
 
-Requires Windows x64 and the .NET 9 SDK.
+Requires Windows x64 and the .NET 10 SDK.
 
 ```powershell
 dotnet build JouleDesk.csproj -c Release

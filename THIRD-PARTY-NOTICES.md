@@ -7,16 +7,16 @@ public at the address given.
 
 ## .NET
 
-- The .NET runtime (Microsoft.NETCore.App 9.0.8), its class libraries and the Windows Desktop runtime
-  (Microsoft.WindowsDesktop.App 9.0.8, which holds Windows Forms) are included in the self-contained `JouleDesk.exe`.
+- The .NET runtime (Microsoft.NETCore.App 10.0.16), its class libraries and the Windows Desktop runtime
+  (Microsoft.WindowsDesktop.App 10.0.16, which holds Windows Forms) are included in the self-contained `JouleDesk.exe`.
 - License: MIT (below)
-- The runtime in turn contains components under other licenses. Their notices, as published with .NET 9.0.8, are in
+- The runtime in turn contains components under other licenses. Their notices, as published with .NET 10.0.16, are in
   `licenses/dotnet-THIRD-PARTY-NOTICES.txt`.
 - Source: https://github.com/dotnet/runtime and https://github.com/dotnet/winforms
 
 ## System.Management
 
-- Version 9.0.0, compiled into `JouleDesk.exe` unmodified. It reads the Windows energy meter, the drives and the memory
+- Version 10.0.16, compiled into `JouleDesk.exe` unmodified. It reads the Windows energy meter, the drives and the memory
   modules through WMI.
 - License: MIT (below)
 - Source: https://github.com/dotnet/runtime
